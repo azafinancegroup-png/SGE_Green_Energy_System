@@ -1,16 +1,26 @@
 import os
 
+def calculate_solar(units):
+    panels = round(float(units) / 50) 
+    savings = float(units) * 0.25 
+    return panels, savings
+
 print("==================================")
 print("   SGE: SPANISH GREEN ENERGY      ")
+print("      ENERGY AUDIT SYSTEM         ")
 print("==================================")
 
-# Client ka data lene ke liye
 naam = input("Client ka Naam: ")
 phone = input("Phone Number: ")
-bijli_units = input("Monthly Units (Wapda): ")
+units = input("Monthly Electricity Units (kWh): ")
 
-# Data ko save karna (Ye file khud hi ban jayegi)
+panels, bachat = calculate_solar(units)
+
+print(f"\n--- SGE RECOMMENDATION ---")
+print(f"Zaroori Panels: {panels}")
+print(f"Mahana Bachat (Estimated): €{bachat}")
+
 with open("sge_clients_data.txt", "a") as file:
-    file.write(f"Naam: {naam} | Phone: {phone} | Units: {bijli_units}\n")
+    file.write(f"Naam: {naam} | Phone: {phone} | Units: {units} | Panels: {panels} | Savings: €{bachat}\n")
 
-print(f"\n[SUCCESS] {naam} ka record SGE system mein save ho gaya!")
+print(f"\n[SUCCESS] {naam} ka Energy Audit save ho gaya!")
